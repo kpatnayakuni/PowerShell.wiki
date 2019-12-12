@@ -1,7 +1,5 @@
 # String Operations in PowerShell
 
-- [String assignment](#hd1)
-- [Split a string by a given charector](#hd2)
 - [Example string](#hd3)
 - [String assignment](#hd4)
 - [Change the string to upper case](#hd5)
