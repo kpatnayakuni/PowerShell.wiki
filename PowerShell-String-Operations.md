@@ -1,6 +1,6 @@
 # String Operations in PowerShell
 
-- [Example string](#hd3)
+- [Example string](#example-string)
 - [String assignment](#hd4)
 - [Change the string to upper case](#hd5)
 - [Change the string to lower case](#hd6)
