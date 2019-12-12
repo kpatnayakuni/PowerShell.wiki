@@ -10,28 +10,30 @@
 - [Verify that, this string contains the given string or not](#verify-that,-this-string-contains-the-given-string-or-not)
 - [Verify that the given string is matching with starting of the string](#verify-that-the-given-string-is-matching-with-starting-of-the-string)
 - [Verify that the given string is matching with ending of the string](#verify-that-the-given-string-is-matching-with-ending-of-the-string)
-- [Add leading spaces/charectors](#add-leading-spaces/charectors)
-- [Add trailing spaces/charectors](#add-trailing-spaces/charectors)
+- [Add leading spaces/characters](#add-leading-spaces/characters)
+- [Add trailing spaces/characters](#add-trailing-spaces/characters)
 - [Get length of the given string](#get-length-of-the-given-string)
-- [Find the starting index of a given charector in a string](#find-the-starting-index-of-a-given-charector-in-a-string)
-- [Find the starting index of any given charectors in a string](#find-the-starting-index-of-any-given-charectors-in-a-string)
-- [Find the last index of a given charector in a string](#find-the-last-index-of-a-given-charector-in-a-string)
-- [Find the last index of any given charectors in a string](#find-the-last-index-of-any-given-charectors-in-a-string)
+- [Find the starting index of a given character in a string](#find-the-starting-index-of-a-given-character-in-a-string)
+- [Find the starting index of any given characters in a string](#find-the-starting-index-of-any-given-characters-in-a-string)
+- [Find the last index of a given character in a string](#find-the-last-index-of-a-given-character-in-a-string)
+- [Find the last index of any given characters in a string](#find-the-last-index-of-any-given-characters-in-a-string)
 - [Find indexes of all the occurrences](#find-indexes-of-all-the-occurrences)
 - [Split a string seperated by a space](#split-a-string-seperated-by-a-space)
-- [Split a string by a given charector](#split-a-string-by-a-given-charector)
+- [Split a string by a given character](#split-a-string-by-a-given-character)
 - [Split a string with implicit conversion](#split-a-string-with-implicit-conversion)
 - [Join two or more strings](#join-two-or-more-strings)
 - [Convert other data types to string data type](#convert-other-data-types-to-string-data-type)
-- [Trim the leading & trailing spaces/charectors of a given string](#trim-the-leading-&-trailing-spaces/charectors-of-a-given-string)
-- [Trim the leading spaces/charectors of a given string](#trim-the-leading-spaces/charectors-of-a-given-string)
-- [Trim the trailing spaces/charectors of a given string](#trim-the-trailing-spaces/charectors-of-a-given-string)
+- [Trim the leading & trailing spaces/characters of a given string](#trim-the-leading-&-trailing-spaces/characters-of-a-given-string)
+- [Trim the leading spaces/characters of a given string](#trim-the-leading-spaces/characters-of-a-given-string)
+- [Trim the trailing spaces/characters of a given string](#trim-the-trailing-spaces/characters-of-a-given-string)
 - [Generate a Random string](#generate-a-random-string)
 - [Remove specified number of characters from a given string](#remove-specified-number-of-characters-from-a-given-string)
 - [Insert a specified string in a given string](#insert-a-specified-string-in-a-given-string)
 - [Replace a specified string in a given string](#replace-a-specified-string-in-a-given-string)
 - [Get a Substring from a given string](#get-a-substring-from-a-given-string)
 - [Place holders](#place-holders)
+- [Verify the string is null or empty](#verify-the-string-is-null-or-empty)
+- [Verify the string is null or white space](#verify-the-string-is-null-or-white-space)
 
 ## Example string 
 ```powershell
@@ -94,9 +96,9 @@ C:\> $otherString = 'This is an example string for PowerShell string operations'
 C:\> $varString.CompareTo($otherString)
 # 0 - Exact match
 
-C:\> $otherString = 'an example for'
+C:\> $otherString = 'This is an example string for X PowerShell string operations'
 C:\> $varString.CompareTo($otherString)
-# -1 - Not matching
+# -1 - More than matching
 ```
 
 Output:
@@ -173,10 +175,10 @@ Output:
 True
 ```
 
-## Add leading spaces/charectors
+## Add leading spaces/characters
 ```powershell
 C:\> $str = 'Hello'
-C:\> $str.PadLeft(10,'#')    # If the charector is not specified it will take space by default
+C:\> $str.PadLeft(10,'#')    # If the character is not specified it will take space by default
 ```
 
 Output:
@@ -184,10 +186,10 @@ Output:
 #####Hello
 ```
 
-## Add trailing spaces/charectors
+## Add trailing spaces/characters
 ```powershell
 C:\> $str = 'Hello'
-C:\> $str.PadRight(10,'#')    # If the charector is not specified it will take space by default
+C:\> $str.PadRight(10,'#')    # If the character is not specified it will take space by default
 ```
 
 Output:
@@ -205,7 +207,7 @@ Output:
 58
 ```
 
-## Find the starting index of a given charector in a string
+## Find the starting index of a given character in a string
 ```powershell
 C:\> $char = 'l'
 C:\> $varString.IndexOf($char)
@@ -229,7 +231,7 @@ Output:
 16
 ```
 
-## Find the starting index of any given charectors in a string
+## Find the starting index of any given characters in a string
 ```powershell
 C:\> $arrayChar = @('a','e','i','o','u')
 C:\> $varString.IndexOfAny($arrayChar)
@@ -245,7 +247,7 @@ Output:
 5
 ```
 
-## Find the last index of a given charector in a string
+## Find the last index of a given character in a string
 ```powershell
 C:\> $char = 'e'
 C:\> $varString.LastIndexOf($char)
@@ -255,7 +257,7 @@ C:\> $varString.LastIndexOf($char,40)
 
 # Ignoring the case
 C:\> $char = 'E'
-C:\> $varString.IndexOf($char,[System.StringComparison]::CurrentCultureIgnoreCase) 
+C:\> $varString.LastIndexOf($char,[System.StringComparison]::CurrentCultureIgnoreCase) 
 # All the above examples work same with 'string' as well
 ```
 
@@ -268,7 +270,7 @@ Output:
 50
 ```
 
-## Find the last index of any given charectors in a string
+## Find the last index of any given characters in a string
 ```powershell
 C:\> $arrayChar = @('a','e','i','o','u')
 C:\> $varString.LastIndexOfAny($arrayChar)
@@ -313,7 +315,7 @@ string
 operations
 ```
 
-## Split a string by a given charector
+## Split a string by a given character
 ```powershell
 C:\> $varStr = 'First Name: Kiran,Last Name: Patnayakuni,City: Bangalore,Course: PowerShell'
 C:\> $seperator = ','
@@ -332,7 +334,7 @@ Course: PowerShell
 ```powershell
 C:\> (Get-Date).Split()  # Throws an error
 
-C:\> (Get-Date) -split ' ' # Instead of space you can give any charector or even a string  as well
+C:\> (Get-Date) -split ' ' # Instead of space you can give any character or even a string  as well
 ```
 
 Output:
@@ -351,7 +353,7 @@ C:\> [string]::Concat('Honey','well') # You can add any numbers of strings seper
 
 C:\> -join ('Good', ' ', 'Morning')
 
-C:\> 'Hello', 'World' -join ' ' # You can add any numbers of strings seperated comma, and the seperator can be any charector or a string as well
+C:\> 'Hello', 'World' -join ' ' # You can add any numbers of strings seperated comma, and the seperator can be any character or a string as well
 ```
 
 Output:
@@ -383,7 +385,7 @@ Output
 11 December 2019 19:03:34
 ```
 
-## Trim the leading & trailing spaces/charectors of a given string
+## Trim the leading & trailing spaces/characters of a given string
 ```powershell
 C:\> $strWithSpaces = '          Hello World                  '
 C:\> Write-Host "This statement '$strWithSpaces' has some leading and trailing spaces"
@@ -395,7 +397,7 @@ C:\> Write-Host "This statement '$strWithSpaces' has no leading or trailing spac
 C:\> $strWithExtChars = '~~~~~~~~Hello World~~~~~~~~'
 C:\> $strWithExtChars
 
-# Trim the extra charectors
+# Trim the extra characters
 C:\> $strWithExtChars = $strWithExtChars.Trim('~') 
 C:\> $strWithExtChars
 
@@ -417,7 +419,7 @@ Hello World
 powershell.exe
 ```
 
-## Trim the leading spaces/charectors of a given string
+## Trim the leading spaces/characters of a given string
 ```powershell
 C:\> $strWithLeadingSpaces = '          Hello World'
 C:\> Write-Host "This statement '$strWithLeadingSpaces' has some leading spaces"
@@ -429,7 +431,7 @@ C:\> Write-Host "This statement '$strWithLeadingSpaces' has no leading spaces"
 C:\> $strWithExtChars = '~~~~~~~~Hello World~~~~~~~~'
 C:\> $strWithExtChars
 
-# Trim the extra leading charectors
+# Trim the extra leading characters
 C:\> $strWithExtChars = $strWithExtChars.TrimStart('~') 
 C:\> $strWithExtChars
 
@@ -451,7 +453,7 @@ Hello World~~~~~~~~
 shell.exe
 ```
 
-## Trim the trailing spaces/charectors of a given string
+## Trim the trailing spaces/characters of a given string
 ```powershell
 C:\> $strWithTrailingSpaces = 'Hello World                  '
 C:\> Write-Host "This statement '$strWithTrailingSpaces' has some trailing spaces"
@@ -463,7 +465,7 @@ C:\> Write-Host "This statement '$strWithTrailingSpaces' has no trailing spaces"
 C:\> $strWithExtChars = '~~~~~~~~Hello World~~~~~~~~'
 C:\> $strWithExtChars
 
-# Trim the extra trailing charectors
+# Trim the extra trailing characters
 C:\> $strWithExtChars = $strWithExtChars.TrimEnd('~') 
 C:\> $strWithExtChars
 
@@ -489,16 +491,16 @@ powershell
 ```powershell
 C:\> $randomStrLength = 16
 
-# With all lower, upper, numeric and including all special charectors
+# With all lower, upper, numeric and including all special characters
 C:\> -join ((33..126) | Get-Random -Count $randomStrLength | % {[char]$_})
 
-# With all lower and numeric charectors only
+# With all lower and numeric characters only
 C:\> -join ((97..122) + (48..57) | Get-Random -Count $randomStrLength | %{[char]$_})
 
-# With all upper and numeric charectors only
+# With all upper and numeric characters only
 C:\> -join ((65..90) + (48..57) | Get-Random -Count $randomStrLength | %{[char]$_})
 
-# With all lower, numeric and some special charectors
+# With all lower, numeric and some special characters
 C:\> -join ((97..122) + (33..64)  | Get-Random -Count $randomStrLength | %{[char]$_})
 
 # In your case outputs will be different
@@ -517,10 +519,10 @@ au<y:>;s#86(mf.5
 
 ## Remove specified number of characters from a given string
 ```powershell
-# Remove all the charectors starting from 18th index
+# Remove all the characters starting from 18th index
 C:\> $varString.Remove(18)
 
-# Remove a specified number of charectors 
+# Remove a specified number of characters 
 C:\> $varString.Remove(18,22)
 ```
 
@@ -581,15 +583,59 @@ Power
 
 ## Place holders
 ```powershell
-$FirstName = 'Kiran'
-$LastName = 'Patnayakuni'
-$DOJ = '30-08-2015'
-$Organization = 'ABC Companey'
+C:\> $FirstName = 'Kiran'
+C:\> $LastName = 'Patnayakuni'
+C:\> $DOJ = '30-08-2015'
+C:\> $Organization = 'ABC Companey'
 
-"Hello - {0}, {1} has joined in the organization {2} on {3}." -f $FirstName, $LastName, $Organization, $DOJ
+C:\> "Hello - {0}, {1} has joined in the organization {2} on {3}." -f $FirstName, $LastName, $Organization, $DOJ
 ```
 
 Output:
 ```
 Hello - Kiran, Patnayakuni has joined in the organization ABC Companey on 30-08-2015.
+```
+
+## Verify the string is null or empty
+```powershell
+$myString = $null
+[string]::IsNullOrEmpty($myString)  # Returns True
+
+$myString = ''
+[string]::IsNullOrEmpty($myString)  # Returns True
+
+$myString = '   '
+[string]::IsNullOrEmpty($myString)  # Returns False
+## And in all other cases it returns False
+```
+
+Output:
+```
+True
+
+True
+
+False
+```
+
+## Verify the string is null or white space
+```powershell
+$myString = $null
+[string]::IsNullOrWhiteSpace($myString)  # Returns True
+
+$myString = ''
+[string]::IsNullOrWhiteSpace($myString)  # Returns True
+
+$myString = '   '
+[string]::IsNullOrWhiteSpace($myString)  # Returns True
+## And in all other cases it returns False
+```
+
+Output:
+```
+True
+
+True
+
+True
 ```
