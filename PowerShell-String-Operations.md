@@ -87,15 +87,15 @@ This Is An Example String For Powershell String Operations
 ## Compare with other string
 ```powershell
 C:\> $otherString = 'an example string'
-C:\> $varString.ComapreTo($otherString)
+C:\> $varString.CompareTo($otherString)
 # 1 - Partial match
 
 C:\> $otherString = 'This is an example string for PowerShell string operations'
-C:\> $varString.ComapreTo($otherString)
+C:\> $varString.CompareTo($otherString)
 # 0 - Exact match
 
 C:\> $otherString = 'an example for'
-C:\> $varString.ComapreTo($otherString)
+C:\> $varString.CompareTo($otherString)
 # -1 - Not matching
 ```
 
